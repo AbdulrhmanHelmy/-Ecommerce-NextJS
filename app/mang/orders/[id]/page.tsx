@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 interface Order {
   _id: string;
@@ -25,25 +26,15 @@ interface Order {
   updatedAt: string;
 }
 
-export default function EditOrder({ params }: { params: { id: string } }) {
+export default function EditOrder() {
+  const { id } = useParams<{ id: string }>();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
-  const [paramsData, setParamsData] = useState<{ id: string } | null>(null);
 
   useEffect(() => {
-    const resolveParams = async () => {
-      const resolvedParams = await params;
-      setParamsData(resolvedParams);
-    };
-
-    resolveParams();
-  }, [params]);
-
-  useEffect(() => {
-    if (!paramsData) return;
 
     const token = localStorage.getItem("token");
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/orders/${paramsData.id}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/orders/${id}`, {
       headers: { "x-auth-token": token || "" },
     })
       .then((res) => res.json())
@@ -51,11 +42,10 @@ export default function EditOrder({ params }: { params: { id: string } }) {
         setOrder(data);
         setLoading(false);
       });
-  }, [paramsData]);
+  }, [id]);
 
   const handleUpdateOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!paramsData) return;
 
     try {
       const token = localStorage.getItem("token");
@@ -64,7 +54,7 @@ export default function EditOrder({ params }: { params: { id: string } }) {
         return;
       }
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/orders/${paramsData.id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/orders/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

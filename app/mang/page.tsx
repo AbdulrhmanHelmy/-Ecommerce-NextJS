@@ -1,4 +1,4 @@
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminPage() {
   return (
     <div className="min-h-screen bg-gray-100">
       <nav className="bg-gray-800 py-4 px-8 flex flex-col gap-4 text-white font-bold">
@@ -7,7 +7,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <a href="/mang/promos" className="hover:underline">Manage Promo Codes</a>
         <a href="/mang/users" className="hover:underline">Manage Users</a>
       </nav>
-      <main className="max-w-6xl mx-auto py-8 px-4">{children}</main>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 interface User {
   _id: string;
@@ -14,22 +15,12 @@ interface User {
   wishlist: { productId: string }[];
 }
 
-export default function EditUserPage({ params }: { params: { id: string } }) {
+export default function EditUserPage() {
+  const { id } = useParams<{ id: string }>();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [paramsData, setParamsData] = useState<{ id: string } | null>(null);
 
   useEffect(() => {
-    const resolveParams = async () => {
-      const resolvedParams = await params;
-      setParamsData(resolvedParams);
-    };
-
-    resolveParams();
-  }, [params]);
-
-  useEffect(() => {
-    if (!paramsData) return;
 
     const token = localStorage.getItem("token");
     if (!token) {
@@ -37,7 +28,7 @@ export default function EditUserPage({ params }: { params: { id: string } }) {
       return;
     }
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/users/${paramsData.id}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/users/${id}`, {
       headers: {
         "x-auth-token": token,
       },
@@ -51,7 +42,7 @@ export default function EditUserPage({ params }: { params: { id: string } }) {
         console.error("Error fetching user:", err);
         setLoading(false);
       });
-  }, [paramsData]);
+  }, [id]);
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,7 +53,7 @@ export default function EditUserPage({ params }: { params: { id: string } }) {
     }
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/users/${paramsData?.id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/users/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

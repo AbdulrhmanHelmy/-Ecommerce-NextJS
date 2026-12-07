@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 interface Product {
   name: string;
@@ -14,13 +15,8 @@ interface Product {
   productCode: string;
 }
 
-interface EditProductProps {
-  params: {
-    id: string;
-  };
-}
-
-export default function EditProduct({ params }: EditProductProps) {
+export default function EditProduct() {
+  const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [newSize, setNewSize] = useState<string>('');
@@ -35,7 +31,7 @@ export default function EditProduct({ params }: EditProductProps) {
           return;
         }
 
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/product/${params.id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/product/${id}`, {
           headers: {
             'x-auth-token': token,
           },
@@ -50,7 +46,7 @@ export default function EditProduct({ params }: EditProductProps) {
     };
 
     fetchProduct();
-  }, [params.id]);
+  }, [id]);
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,7 +57,7 @@ export default function EditProduct({ params }: EditProductProps) {
         return;
       }
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/product/${params.id}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/product/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

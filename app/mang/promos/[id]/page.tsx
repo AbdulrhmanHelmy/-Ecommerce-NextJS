@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 interface Promo {
   code: string;
@@ -10,14 +11,15 @@ interface Promo {
   minOrderValue: number;
 }
 
-export default function EditPromo({ params }: { params: { id: string } }) {
+export default function EditPromo() {
+  const { id: promoCode } = useParams<{ id: string }>();
   const [promo, setPromo] = useState<Promo | null>(null);
   const [loading, setLoading] = useState(true);
   const[id, setId] = useState<string>("");
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/promo/${params.id}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/promo/${promoCode}`, {
       headers: { "x-auth-token": token || "" },
     })
       .then((res) => res.json())
@@ -26,7 +28,7 @@ export default function EditPromo({ params }: { params: { id: string } }) {
         setId(data.data._id);
         setLoading(false);
       });
-  }, [params.id]);
+  }, [promoCode]);
 
   const handleUpdatePromo = async (e: React.FormEvent) => {
     e.preventDefault();

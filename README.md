@@ -12,7 +12,7 @@ A Next.js and TypeScript storefront with product browsing, product comparisons, 
 | `app/mang` | Manage products, orders, promotions, and users. |
 | `components` and `Context` | Shared navigation, footer, and theme state. |
 
-The storefront sends credentials to the API on sign-in, stores the returned token in browser storage, and attaches it as a bearer token on authenticated requests. The management layout checks the admin role through the API. The API remains responsible for access control.
+The storefront sends credentials to the API on sign-in, stores the returned token in browser storage, and sends it with authenticated requests. Storefront pages use a bearer token, and management pages commonly send an `x-auth-token` header. The management layout checks the admin role through the API. The API remains responsible for access control.
 
 ## Local development
 
